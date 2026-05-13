@@ -10,7 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
-  nsd: ^3.2.0
+  nsd: ^5.0.1
   camera: ^0.11.0+2
   permission_handler: ^11.3.1
   image_gallery_saver_plus: ^3.0.5
