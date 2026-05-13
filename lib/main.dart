@@ -14,7 +14,10 @@ void main() {
         Provider(create: (_) => PermissionService()),
         Provider(create: (_) => NsdService()),
         Provider(create: (_) => UdpMulticastService()),
-        ChangeNotifierProvider(create: (_) => RoomService()),
+        ChangeNotifierProxyProvider2<NsdService, UdpMulticastService, RoomService>(
+          create: (ctx) => RoomService(ctx.read<NsdService>(), ctx.read<UdpMulticastService>()),
+          update: (ctx, nsd, udp, previous) => previous ?? RoomService(nsd, udp),
+        ),
         ChangeNotifierProvider(create: (_) => CameraService()),
       ],
       child: const JupaiApp(),

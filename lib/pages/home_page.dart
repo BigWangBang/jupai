@@ -104,7 +104,7 @@ class HomePage extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(child: _buildActionCard(
                 context,
-                icon: CupertinoIcons.qr_code,
+                icon: CupertinoIcons.barcode_viewfinder,
                 title: '加入合拍',
                 subtitle: '输入房间码',
                 isPrimary: false,

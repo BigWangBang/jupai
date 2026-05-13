@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:camera/camera.dart';
 import 'package:provider/provider.dart';

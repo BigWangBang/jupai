@@ -17,10 +17,11 @@ class PermissionService {
   }
 
   Future<bool> requestLocalNetwork() async {
-    final status = await Permission.localNetwork.request();
-    final granted = status.isGranted;
-    debugPrint('[PermissionService] LocalNetwork: $granted');
-    return granted;
+    // Local network permission is handled via Info.plist on iOS
+    // permission_handler doesn't expose localNetwork on iOS
+    // Return true and let the system handle it
+    debugPrint('[PermissionService] LocalNetwork: granted via Info.plist');
+    return true;
   }
 
   Future<Map<String, bool>> requestAllPermissions() async {
